@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Кейсы внедрения мобильных страниц для бань | Красноярск</title>
+  <meta name="description" content="Реальные примеры оформления мобильных страниц для карточек 2ГИС и Яндекс.Карт: Русские бани, Пар.ОК, Par House.">
+  <meta name="theme-color" content="#0e1013">
+
+  <!-- Preload local fonts -->
+  <link rel="preload" href="../fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+
+  <style>
+    @font-face {
+      font-family: 'Onest';
+      src: url('../fonts/onest.woff2') format('woff2');
+      font-weight: 300 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Oswald';
+      src: url('../fonts/oswald.woff2') format('woff2');
+      font-weight: 400 700;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #0e1013;
+      --surface: #15181e;
+      --surface-elevated: #1b1f27;
+      --surface-subtle: #121419;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      
+      --text-primary: #f4f4f6;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+
+      --amber-base: #d97706;
+      --amber-subtle: rgba(217, 119, 6, 0.12);
+      --amber-border: rgba(217, 119, 6, 0.28);
+      --amber-text: #fbbf24;
+
+      --emerald-base: #10b981;
+      --emerald-subtle: rgba(16, 185, 129, 0.12);
+      --emerald-border: rgba(16, 185, 129, 0.28);
+      --emerald-text: #34d399;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+
+      --container: 860px;
+      --font-heading: 'Oswald', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-body: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding-bottom: 70px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* HEADER / TOP BAR */
+    .top-bar {
+      border-bottom: 1px solid var(--border);
+      background-color: rgba(14, 16, 19, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 14px 0;
+    }
+    .top-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--amber-base);
+      box-shadow: 0 0 10px rgba(217, 119, 6, 0.6);
+    }
+    .brand-meta {
+      font-size: 12px;
+      font-family: var(--font-body);
+      font-weight: 400;
+      color: var(--text-muted);
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    /* HERO BLOCK */
+    .hero {
+      padding: 44px 0 36px;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+    .badge-indicator {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald-base);
+    }
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(28px, 6vw, 42px);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+    .hero-sub {
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin-bottom: 22px;
+    }
+    .hero-note {
+      padding: 14px 18px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--amber-base);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .hero-note strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* CASES SECTION */
+    .cases-section {
+      padding-top: 10px;
+    }
+    .section-title-wrap {
+      margin-bottom: 24px;
+    }
+    .section-label {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber-text);
+      margin-bottom: 6px;
+    }
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 32px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .case-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .case-media {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: #000;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .case-media {
+        height: 280px;
+      }
+    }
+    .case-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .case-card:hover .case-media img {
+      transform: scale(1.02);
+    }
+    .case-media-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(21, 24, 30, 0.95) 0%, rgba(21, 24, 30, 0.2) 60%, transparent 100%);
+    }
+    .case-badge-pos {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 12px;
+      background: rgba(14, 16, 19, 0.88);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--amber-text);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .case-title-on-media {
+      position: absolute;
+      bottom: 16px;
+      left: 18px;
+      right: 18px;
+    }
+    .case-venue-name {
+      font-family: var(--font-heading);
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .case-body {
+      padding: 22px 20px 24px;
+    }
+    @media (min-width: 640px) {
+      .case-body {
+        padding: 26px 28px 28px;
+      }
+    }
+
+    .case-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .case-tag {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .case-tag.accent {
+      background: var(--amber-subtle);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+      font-weight: 500;
+    }
+
+    /* 3 STEPS GRID */
+    .steps-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 768px) {
+      .steps-container {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 16px;
+      }
+    }
+
+    .step-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .step-box.result-box {
+      background: rgba(16, 185, 129, 0.04);
+      border-color: var(--emerald-border);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .step-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+    }
+    .pill-before {
+      background: rgba(113, 113, 122, 0.16);
+      color: var(--text-muted);
+      border: 1px solid rgba(113, 113, 122, 0.25);
+    }
+    .pill-action {
+      background: rgba(59, 130, 246, 0.14);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.28);
+    }
+    .pill-result {
+      background: var(--emerald-subtle);
+      color: var(--emerald-text);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .step-text {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+    .step-box.result-box .step-text {
+      color: var(--text-primary);
+    }
+
+    /* CARD ACTION FOOTER */
+    .case-action-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    @media (min-width: 540px) {
+      .case-action-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .btn-preview {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: #ffffff;
+      color: #0e1013;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+    .btn-preview:hover {
+      background: #e4e4e7;
+      transform: translateY(-1px);
+    }
+    .btn-preview:active {
+      transform: scale(0.98);
+    }
+    .btn-preview svg {
+      width: 15px;
+      height: 15px;
+      transition: transform 0.18s ease;
+    }
+    .btn-preview:hover svg {
+      transform: translateX(2px);
+    }
+
+    .preview-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* WHAT ELSE BLOCK */
+    .what-else-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      margin-top: 20px;
+    }
+    @media (min-width: 640px) {
+      .what-else-block {
+        padding: 36px 32px;
+      }
+    }
+    .what-else-header {
+      margin-bottom: 24px;
+    }
+    .what-else-header h3 {
+      font-family: var(--font-heading);
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .what-else-sub {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    .features-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    @media (min-width: 768px) {
+      .features-list {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+    .feature-item {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+    }
+    .feature-num {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--amber-text);
+      margin-bottom: 6px;
+    }
+    .feature-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .feature-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    /* CONTACT / ACTION ROW */
+    .contact-cta {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .contact-cta {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .contact-cta-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .contact-cta-text strong {
+      display: block;
+      color: var(--text-primary);
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+    .contact-buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .btn-tg {
+      background: rgba(36, 161, 222, 0.14);
+      color: #38bdf8;
+      border: 1px solid rgba(36, 161, 222, 0.3);
+    }
+    .btn-tg:hover {
+      background: rgba(36, 161, 222, 0.24);
+      border-color: rgba(36, 161, 222, 0.5);
+    }
+    .btn-wa {
+      background: rgba(37, 211, 102, 0.12);
+      color: #4ade80;
+      border: 1px solid rgba(37, 211, 102, 0.3);
+    }
+    .btn-wa:hover {
+      background: rgba(37, 211, 102, 0.22);
+      border-color: rgba(37, 211, 102, 0.5);
+    }
+    .btn-contact:active {
+      transform: scale(0.97);
+    }
+    .btn-contact svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="brand-mark">
+        <span class="brand-dot"></span>
+        <span>Бани & Базы Отдыха</span>
+      </div>
+      <div class="brand-meta">Красноярск · 2026</div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- 1. TOP BLOCK (SHORT & GROUNDED) -->
+    <section class="hero">
+      <div class="badge-pill">
+        <span class="badge-indicator"></span>
+        <span>Практика и реальные кейсы</span>
+      </div>
+      <h1>Мобильные страницы и системы заявок для бань и баз отдыха</h1>
+      <p class="hero-sub">Помогаем оформить понятную страницу для 2ГИС и Яндекс.Карт, чтобы гости сразу видели фото, реальные условия и быстро выходили на бронь.</p>
+      
+      <div class="hero-note">
+        <strong>Суть решения:</strong> по результатам аудита карт Красноярска более половины заведений работают без сайта либо с пустой строкой в 2ГИС, а клиентам приходится уточнять базовые цены в долгих переписках. Индивидуальная мобильная страница даёт гостю все ответы за 15 секунд прямо с телефона.
+      </div>
+    </section>
+
+    <!-- 2. THREE REAL CASES -->
+    <section class="cases-section">
+      <div class="section-title-wrap">
+        <div class="section-label">Примеры внедрений</div>
+        <div class="section-desc">Строго по фактам: с какой задачей пришли заведения, что было реализовано и какой получен итог.</div>
+      </div>
+
+      <!-- КЕЙС 1: РУССКИЕ БАНИ -->
+      <article class="case-card">
+        <div class="case-media">
+          <img src="../img/venues/russkie-bani/hero-720.jpg" alt="Русские бани Красноярск" loading="lazy" width="720" height="480">
+          <div class="case-media-overlay"></div>
+          <div class="case-badge-pos">Кейс 1</div>
+          <div class="case-title-on-media">
+            <h2 class="case-venue-name">«Русские бани»</h2>
+          </div>
+        </div>
+
+        <div class="case-body">
+          <div class="case-tags-row">
+            <span class="case-tag">ул. Рейдовая, 27А/702</span>
+            <span class="case-tag">График 24/7</span>
+            <span class="case-tag">Русская парная на дровах</span>
+            <span class="case-tag accent">Ссылка для 2ГИС</span>
+          </div>
+
+          <div class="steps-container">
+            <!-- БЫЛО -->
+            <div class="step-box">
+              <div class="step-header">
+                <span class="step-pill pill-before">Было</span>
+              </div>
+              <p class="step-text">У заведения не было отдельной удобной страницы — в 2ГИС стояла пустая строка сайта, гостям приходилось искать цены и детали в переписке.</p>
+            </div>
+
+            <!-- СДЕЛАЛИ -->
+            <div class="step-box">
+              <div class="step-header">
+                <span class="step-pill pill-action">Сделали</span>
+              </div>
+              <p class="step-text">Собрали индивидуальную мобильную страницу с актуальными тарифами, галереей, графиком 24/7 и прямыми кнопками связи под карточку 2ГИС.</p>
+            </div>
+
+            <!-- РЕЗУЛЬТАТ -->
+            <div class="step-box result-box">
+              <div class="step-header">
+                <span class="step-pill pill-result">Результат</span>
+              </div>
+              <p class="step-text">Баня получила готовую быструю страницу с понятной информацией и прямой ссылкой для размещения в 2ГИС и соцсетях.</p>
+            </div>
+          </div>
+
+          <div class="case-action-bar">
+            <a href="../b/russkie-bani/" class="btn-preview" target="_blank" rel="noopener">
+              <span>Открыть страницу бани</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <span class="preview-hint">Живая страница · мобильная адаптация под карточку карт</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- КЕЙС 2: ПАР.ОК -->
+      <article class="case-card">
+        <div class="case-media">
+          <img src="../img/venues/par-ok/hero-720.jpg" alt="Баня Пар.ОК Красноярск" loading="lazy" width="720" height="480">
+          <div class="case-media-overlay"></div>
+          <div class="case-badge-pos">Кейс 2</div>
+          <div class="case-title-on-media">
+            <h2 class="case-venue-name">«Пар.ОК»</h2>
+          </div>
+        </div>
+
+        <div class="case-body">
+          <div class="case-tags-row">
+            <span class="case-tag">Вместимость до 10 человек</span>
+            <span class="case-tag">Доплата 200 ₽/час за гостя</span>
+            <span class="case-tag">Бассейн и купель</span>
+            <span class="case-tag accent">Калькулятор расчёта</span>
+          </div>
+
+          <div class="steps-container">
+            <!-- БЫЛО -->
+            <div class="step-box">
+              <div class="step-header">
+                <span class="step-pill pill-before">Было</span>
+              </div>
+              <p class="step-text">Гостям было сложно сразу понять условия по вместимости и доплатам за дополнительных человек, из-за чего администратору приходилось объяснять всё вручную каждому.</p>
+            </div>
+
+            <!-- СДЕЛАЛИ -->
+            <div class="step-box">
+              <div class="step-header">
+                <span class="step-pill pill-action">Сделали</span>
+              </div>
+              <p class="step-text">Подготовили индивидуальную страницу с галереей, чёткими условиями (вместимость до 10 человек, доплата 200 ₽/час за гостя) и автоматическим калькулятором расчёта стоимости.</p>
+            </div>
+
+            <!-- РЕЗУЛЬТАТ -->
+            <div class="step-box result-box">
+              <div class="step-header">
+                <span class="step-pill pill-result">Результат</span>
+              </div>
+              <p class="step-text">Бизнес получил готовый инструмент, который заранее отвечает на базовые вопросы гостей и экономит время администратора.</p>
+            </div>
+          </div>
+
+          <div class="case-action-bar">
+            <a href="../b/par-ok/" class="btn-preview" target="_blank" rel="noopener">
+              <span>Открыть страницу бани</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <span class="preview-hint">Живая страница · встроен интерактивный расчёт под число гостей</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- КЕЙС 3: PAR HOUSE -->
+      <article class="case-card">
+        <div class="case-media">
+          <img src="../img/venues/par-house/hero-720.jpg" alt="Par House Красноярск" loading="lazy" width="720" height="480">
+          <div class="case-media-overlay"></div>
+          <div class="case-badge-pos">Кейс 3</div>
+          <div class="case-title-on-media">
+            <h2 class="case-venue-name">«Par House»</h2>
+          </div>
+        </div>
+
+        <div class="case-body">
+          <div class="case-tags-row">
+            <span class="case-tag">Тарифы 3 000 / 4 000 / 4 500 ₽</span>
+            <span class="case-tag">Банный чан включён</span>
+            <span class="case-tag">Лимит до 12 гостей</span>
+            <span class="case-tag accent">Сетка цен без скрытых условий</span>
+          </div>
+
+          <div class="steps-container">
+            <!-- БЫЛО -->
+            <div class="step-box">
+              <div class="step-header">
+                <span class="step-pill pill-before">Было</span>
+              </div>
+              <p class="step-text">Разные тарифы в будни до 17:00, после 17:00 и в выходные путали клиентов без единой наглядной страницы, а часть важной информации (включённый банный чан и лимит до 12 человек) терялась.</p>
+            </div>
+
+            <!-- СДЕЛАЛИ -->
+            <div class="step-box">
+              <div class="step-header">
+                <span class="step-pill pill-action">Сделали</span>
+              </div>
+              <p class="step-text">Собрали мобильную страницу с прозрачной сеткой тарифов (3 000 / 4 000 / 4 500 ₽/час), акцентом на включённый чан и удобным просмотром с телефона.</p>
+            </div>
+
+            <!-- РЕЗУЛЬТАТ -->
+            <div class="step-box result-box">
+              <div class="step-header">
+                <span class="step-pill pill-result">Результат</span>
+              </div>
+              <p class="step-text">Заведение получило структурированную страницу, готовую к размещению на картах и в мессенджерах.</p>
+            </div>
+          </div>
+
+          <div class="case-action-bar">
+            <a href="../b/par-house/" class="btn-preview" target="_blank" rel="noopener">
+              <span>Открыть страницу бани</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <span class="preview-hint">Живая страница · отображение дневных и вечерних слотов</span>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- 3. BOTTOM BLOCK: WHAT ELSE WE CONNECT -->
+    <section class="what-else-block">
+      <div class="what-else-header">
+        <h3>Что ещё подключаем, если нужно</h3>
+        <p class="what-else-sub">Без навязывания лишних модулей — только те решения, которые реально снимают рутину с персонала и помогают не упускать гостей.</p>
+      </div>
+
+      <ul class="features-list">
+        <li class="feature-item">
+          <div class="feature-num">01</div>
+          <div class="feature-title">Привязка к 2ГИС, Яндекс.Картам и домен</div>
+          <p class="feature-desc">Помогаем закрепить прямую ссылку в карточках карт и справочниках, а при желании — перенести страницу на персональный домен бани.</p>
+        </li>
+
+        <li class="feature-item">
+          <div class="feature-num">02</div>
+          <div class="feature-title">Единый приём заявок и уведомления</div>
+          <p class="feature-desc">Сбор контактов с кнопок и формы. Мгновенные уведомления администратору в Telegram или WhatsApp, чтобы ни одна бронь не терялась.</p>
+        </li>
+
+        <li class="feature-item">
+          <div class="feature-num">03</div>
+          <div class="feature-title">Напоминания и возврат прошлых гостей</div>
+          <p class="feature-desc">Автоматическое подтверждение брони за несколько часов до визита и деликатное приглашение на повторный отдых через 2–4 недели.</p>
+        </li>
+      </ul>
+
+      <!-- CONTACT CTA -->
+      <div class="contact-cta">
+        <div class="contact-cta-text">
+          <strong>Остались вопросы по внедрению?</strong>
+          <span>Напишите напрямую — подскажем, как лучше оформить страницу для вашей парной.</span>
+        </div>
+        <div class="contact-buttons-row">
+          <a href="https://t.me/kirrkardash" class="btn-contact btn-tg" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+            <span>Написать в Telegram</span>
+          </a>
+          <a href="https://wa.me/995571777465" class="btn-contact btn-wa" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.78 14.15c-.24.67-1.39 1.28-1.92 1.36-.5.08-1.14.12-3.32-.78-2.62-1.08-4.31-3.76-4.44-3.93-.13-.18-1.06-1.41-1.06-2.69s.67-1.91.91-2.17c.24-.26.53-.33.7-.33.18 0 .35 0 .5.01.16.01.38-.06.59.45.22.53.76 1.85.83 1.99.07.13.11.29.02.47-.09.18-.13.29-.26.44-.13.15-.28.34-.4.46-.13.13-.27.27-.12.53.15.26.68 1.12 1.46 1.82 1 .89 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.18.67-.78.85-1.05.18-.26.35-.22.59-.13.24.09 1.54.73 1.81.86.26.13.44.2.5.31.07.11.07.64-.17 1.31z"/></svg>
+            <span>Написать в WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div>Реальные мобильные страницы для банных комплексов и баз отдыха · Красноярск</div>
+    </footer>
+
+  </main>
+
+</body>
+</html>

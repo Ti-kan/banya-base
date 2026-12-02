@@ -617,6 +617,17 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
   .facts dd{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* FINAL VISUAL & CONTRAST FIXES */
+.master{align-items:stretch}
+.master picture{display:block;width:100%;height:100%;border-radius:20px;overflow:hidden;background:#26272b}
+.master img{width:100%;height:100%;display:block;object-fit:cover}
+.sh .lead{color:#444851 !important;opacity:1 !important;transform:none !important}
+.night .sh .lead{color:rgba(255,255,255,0.8) !important;opacity:1 !important;transform:none !important}
+.s.paper .box{background:var(--white)}
+.js .reveal-item{opacity:1 !important;transform:none !important}
+.js .photo-reveal::after{display:none !important}
+.js .photo-reveal img{transform:none !important;filter:none !important}
 </style>
 </head>
 <body>
@@ -655,7 +666,7 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
       <h1 id="h1"><span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:0;--wi:0">Баня</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:1;--wi:1">на</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:2;--wi:2">дровах</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:3;--wi:3">с</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:4;--wi:4">купелями</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:5;--wi:5">и</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:6;--wi:6">зоной</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:7;--wi:7">барбекю</span></span></h1>
       <dl class="facts dl">
         <div><dt>Цена</dt><dd id="heroPrice">от 2,500&nbsp;₽ в час · 6 гостей в цене</dd></div>
-        <div><dt>Рейтинг в 2ГИС</dt><dd id="heroRating"><a href="https://2gis.ru/krasnoyarsk" target="_blank" rel="noopener"><span class="star" aria-hidden="true">★</span>4.8999999999999995 · 93 отзывов</a></dd></div>
+        <div><dt>Рейтинг в 2ГИС</dt><dd id="heroRating"><a href="https://2gis.ru/krasnoyarsk" target="_blank" rel="noopener"><span class="star" aria-hidden="true">★</span>4.8999999999999995 · 93 отзыва</a></dd></div>
         <div><dt>Адрес</dt><dd><span class="addr-copy" id="brandAddress" data-copy-addr="Красноярск, Лесная улица, 2г ст18" title="Нажмите, чтобы скопировать">Красноярск, Лесная улица, 2г ст18</span></dd></div>
         <div><dt>Запись по телефону</dt><dd><a href="tel:+79950749961" data-goal="call">+7 (995) 074-99-61</a></dd></div>
       </dl>
@@ -840,7 +851,7 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
 <!-- Аутентичный раздел ритуалов и купели -->
 <section class="s paper" id="master" aria-labelledby="h-master">
   <div class="wrap">
-    <div class="sh reveal"><span class="num" aria-hidden="true">05</span><div class="sh-t"><p class="eyebrow">Традиции и ритуалы</p><h2 id="h-master"><span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:0;--wi:0">Банные</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:1;--wi:1">ритуалы,</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:2;--wi:2">веники</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:3;--wi:3">и</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:4;--wi:4">запарки</span></span></h2><p class="lead">Свежие дубовые, берёзовые и пихтовые веники, горячая купель на таёжных травах и самовар с алтайским мёдом.</p></div></div>
+    <div class="sh reveal"><span class="num" aria-hidden="true">05</span><div class="sh-t"><p class="eyebrow">Традиции и ритуалы</p><h2 id="h-master"><span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:0;--wi:0">Банные</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:1;--wi:1">ритуалы,</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:2;--wi:2">веники</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:3;--wi:3">и</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:4;--wi:4">запарки</span></span></h2><p class="lead">Парная, купель и дополнительные опции к отдыху.</p></div></div>
     <div class="master reveal" id="ritualsCard">
       <picture>
         <source type="image/avif" srcset="../../img/venues/solnechnyy/rituals-480.avif 480w, ../../img/venues/solnechnyy/rituals-800.avif 800w" sizes="(min-width:1024px) 420px, (min-width:760px) 360px, calc(100vw - 32px)">
@@ -872,7 +883,7 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
       <div class="sh-t">
         <p class="eyebrow">Честные оценки сибиряков</p>
         <h2 id="h-reviews"><span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:0;--wi:0">Отзывы</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:1;--wi:1">гостей</span></span></h2>
-        <p class="lead">Реальные отзывы гостей из 2ГИС и Яндекс Карт с рейтингом 4.8999999999999995 ★ (93 отзывов).</p>
+        <p class="lead">Реальные отзывы гостей из 2ГИС и Яндекс Карт с рейтингом 4.8999999999999995 ★ (93 отзыва).</p>
       </div>
     </div>
 

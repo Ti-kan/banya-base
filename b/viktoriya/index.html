@@ -617,6 +617,17 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
   .facts dd{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* FINAL VISUAL & CONTRAST FIXES */
+.master{align-items:stretch}
+.master picture{display:block;width:100%;height:100%;border-radius:20px;overflow:hidden;background:#26272b}
+.master img{width:100%;height:100%;display:block;object-fit:cover}
+.sh .lead{color:#444851 !important;opacity:1 !important;transform:none !important}
+.night .sh .lead{color:rgba(255,255,255,0.8) !important;opacity:1 !important;transform:none !important}
+.s.paper .box{background:var(--white)}
+.js .reveal-item{opacity:1 !important;transform:none !important}
+.js .photo-reveal::after{display:none !important}
+.js .photo-reveal img{transform:none !important;filter:none !important}
 </style>
 </head>
 <body>
@@ -641,10 +652,7 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
     <div class="stage">
       <p class="hero-word" aria-hidden="true" style="--hw-size:19cqi"><span style="--i:0">С</span><span style="--i:1">А</span><span style="--i:2">У</span><span style="--i:3">Н</span><span style="--i:4">А</span></p>
       <div class="frame" id="heroFrame">
-        <picture>
-          <source type="image/avif" srcset="../../img/venues/viktoriya/hero-480.avif 480w, ../../img/venues/viktoriya/hero-720.avif 720w, ../../img/venues/viktoriya/hero-1200.avif 1200w" sizes="(min-width: 1024px) 700px, calc(100vw - 32px)">
-          <img src="../../img/venues/viktoriya/hero-720.jpg" srcset="../../img/venues/viktoriya/hero-480.jpg 480w, ../../img/venues/viktoriya/hero-720.jpg 720w, ../../img/venues/viktoriya/hero-1200.jpg 1200w" sizes="(min-width: 1024px) 700px, calc(100vw - 32px)" width="720" height="518" alt="Сауна Виктория: номер с жаркой парной, джакузи и бассейн с водопадом и зона барбекю" loading="eager" decoding="async" fetchpriority="high">
-        </picture>
+        <picture><img src="../../img/venues/viktoriya/hall3_1-720.jpg" srcset="../../img/venues/viktoriya/hall3_1-480.jpg 480w, ../../img/venues/viktoriya/hall3_1-720.jpg 720w" sizes="(min-width: 1024px) 700px, calc(100vw - 32px)" width="720" height="540" alt="Сауна Виктория — бильярд и зал отдыха" loading="eager" decoding="async" fetchpriority="high"></picture>
 
         <div class="shade"></div>
         <canvas id="steam" aria-hidden="true"></canvas>
@@ -849,12 +857,9 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
 <!-- Аутентичный раздел ритуалов и бассейне -->
 <section class="s paper" id="master" aria-labelledby="h-master">
   <div class="wrap">
-    <div class="sh reveal"><span class="num" aria-hidden="true">05</span><div class="sh-t"><p class="eyebrow">Сервис и акции</p><h2 id="h-master">Условия и удобства</h2><p class="lead">Отдыхайте круглосуточно: в номерах есть тёплый бассейн с водопадом, джакузи, бильярд, караоке и массажные кресла.</p></div></div>
+    <div class="sh reveal"><span class="num" aria-hidden="true">05</span><div class="sh-t"><p class="eyebrow">Сервис и акции</p><h2 id="h-master">Условия и удобства</h2><p class="lead">Условия, акции и опции комфортного отдыха.</p></div></div>
     <div class="master reveal" id="ritualsCard">
-      <picture>
-        <source type="image/avif" srcset="../../img/venues/viktoriya/rituals-480.avif 480w, ../../img/venues/viktoriya/rituals-800.avif 800w" sizes="(min-width:1024px) 420px, (min-width:760px) 360px, calc(100vw - 32px)">
-        <img src="../../img/venues/viktoriya/rituals-800.jpg" srcset="../../img/venues/viktoriya/rituals-480.jpg 480w, ../../img/venues/viktoriya/rituals-800.jpg 800w" sizes="(min-width:1024px) 420px, (min-width:760px) 360px, calc(100vw - 32px)" width="800" height="600" alt="Виктория — Условия и удобства">
-      </picture>
+      <picture><img src="../../img/venues/viktoriya/hall1_2-720.jpg" srcset="../../img/venues/viktoriya/hall1_2-480.jpg 480w, ../../img/venues/viktoriya/hall1_2-720.jpg 720w" sizes="(min-width:1024px) 420px, 100vw" width="720" height="540" alt="Сауна Виктория — зал отдыха и бильярд"></picture>
       <div style="display:grid;gap:16px">
         <div class="exp">
           <div><b>акция</b><span>Акция 4+1 (5-й час в подарок)</span></div>
@@ -888,7 +893,7 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
     <div class="score reveal">
       <div class="big">4.8</div>
       <div class="stars">★★★★★</div>
-      <p>Смотрите проверенные отзывы реальных гостей по ссылкам на карты ниже.</p>
+      <p>Смотрите проверенные отзывы реальных гостей по ссылкам на 2ГИС и Яндекс Картах.</p>
       <div class="route">
         <a class="btn btn-ghost" href="https://2gis.ru/krasnoyarsk" target="_blank" rel="noopener">Отзывы в 2ГИС ↗</a>
         <a class="btn btn-ghost" href="https://yandex.com/maps/62/krasnoyarsk/" target="_blank" rel="noopener">В Яндекс Картах ↗</a>

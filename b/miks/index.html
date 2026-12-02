@@ -617,6 +617,17 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
   .facts dd{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* FINAL VISUAL & CONTRAST FIXES */
+.master{align-items:stretch}
+.master picture{display:block;width:100%;height:100%;border-radius:20px;overflow:hidden;background:#26272b}
+.master img{width:100%;height:100%;display:block;object-fit:cover}
+.sh .lead{color:#444851 !important;opacity:1 !important;transform:none !important}
+.night .sh .lead{color:rgba(255,255,255,0.8) !important;opacity:1 !important;transform:none !important}
+.s.paper .box{background:var(--white)}
+.js .reveal-item{opacity:1 !important;transform:none !important}
+.js .photo-reveal::after{display:none !important}
+.js .photo-reveal img{transform:none !important;filter:none !important}
 </style>
 </head>
 <body>
@@ -654,7 +665,7 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
     <div class="hero-info">
       <h1 id="h1"><span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:0;--wi:0">Сауны</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:1;--wi:1">«Баня</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:2;--wi:2">по-русски»,</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:3;--wi:3">«Романтика»,</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:4;--wi:4">«Атлантида»</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:5;--wi:5">и</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:6;--wi:6">гостиница</span></span></h1>
       <dl class="facts dl">
-        <div><dt>Цена</dt><dd id="heroPrice">от 1,700&nbsp;₽ в час · 12 гостей в цене</dd></div>
+        <div><dt>Цена</dt><dd id="heroPrice">от 1&nbsp;300&nbsp;₽ в час · до 8–12 гостей</dd></div>
         <div><dt>Рейтинг в 2ГИС</dt><dd id="heroRating"><a href="https://2gis.ru/krasnoyarsk" target="_blank" rel="noopener"><span class="star" aria-hidden="true">★</span>4.8 · 149 отзывов</a></dd></div>
         <div><dt>Адрес</dt><dd><span class="addr-copy" id="brandAddress" data-copy-addr="Красноярск, улица Кутузова, 101г" title="Нажмите, чтобы скопировать">Красноярск, улица Кутузова, 101г</span></dd></div>
         <div><dt>Запись по телефону</dt><dd><a href="tel:+79233548008" data-goal="call">+7 (923) 354-80-08</a></dd></div>
@@ -702,7 +713,7 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
 
 <section class="s paper" id="pick" aria-labelledby="h-pick">
   <div class="wrap">
-    <div class="sh reveal"><span class="num" aria-hidden="true">02</span><div class="sh-t"><p class="eyebrow">Подбор за 20 секунд</p><h2 id="h-pick"><span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:0;--wi:0">Что</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:1;--wi:1">вам</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:2;--wi:2">нужно?</span></span></h2><p class="lead">Отметьте — покажем подходящие срубы, сумму за всех и расчёт на человека. Отправите заявку в мессенджер одним касанием.</p></div></div>
+    <div class="sh reveal"><span class="num" aria-hidden="true">02</span><div class="sh-t"><p class="eyebrow">Подбор за 20 секунд</p><h2 id="h-pick"><span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:0;--wi:0">Что</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:1;--wi:1">вам</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:2;--wi:2">нужно?</span></span></h2><p class="lead">Отметьте — покажем подходящие номера, сумму за всех и расчёт на человека. Отправите заявку в мессенджер одним касанием.</p></div></div>
     <form class="card reveal" id="pickForm" onsubmit="return false">
       <div class="q">
         <div class="q-t" id="q-guests">Сколько вас (12 гостей уже в цене)</div>
@@ -746,7 +757,7 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
 
 <section class="s night" id="baths" aria-labelledby="h-baths">
   <div class="wrap">
-    <div class="sh reveal"><span class="num" aria-hidden="true">03</span><div class="sh-t"><p class="eyebrow">Залы комплекса</p><h2 id="h-baths"><span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:0;--wi:0">Тематические</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:1;--wi:1">номера</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:2;--wi:2">сауны</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:3;--wi:3">и</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:4;--wi:4">гостиница</span></span></h2><p class="lead">Гостинично-банный комплекс на Кутузова, 101г (mixx124.ru): три разноформатных зала и гостиничные номера.</p></div></div>
+    <div class="sh reveal"><span class="num" aria-hidden="true">03</span><div class="sh-t"><p class="eyebrow">Залы комплекса</p><h2 id="h-baths"><span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:0;--wi:0">Тематические</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:1;--wi:1">номера</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:2;--wi:2">сауны</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:3;--wi:3">и</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:4;--wi:4">гостиница</span></span></h2><p class="lead">Гостинично-банный комплекс на Кутузова, 101г: три разноформатных зала и гостиничные номера.</p></div></div>
     <div class="baths">
       <article class="bath reveal" id="bath-rus">
         <div class="strip">
@@ -771,7 +782,7 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
         <div class="strip">
           <figure><img src="../../img/venues/miks/hall2_1-720.jpg" srcset="../../img/venues/miks/hall2_1-480.jpg 480w, ../../img/venues/miks/hall2_1-720.jpg 720w" sizes="(min-width: 900px) 30vw, 84vw" width="720" height="540" alt="Финская сауна Романтика"><figcaption>Сауна</figcaption></figure>
           <figure><img src="../../img/venues/miks/hall2_2-720.jpg" srcset="../../img/venues/miks/hall2_2-480.jpg 480w, ../../img/venues/miks/hall2_2-720.jpg 720w" sizes="(min-width: 900px) 30vw, 84vw" width="720" height="540" alt="Уютная зона отдыха"><figcaption>Отдых</figcaption></figure>
-          <figure><img src="../../img/venues/miks/hall2_3-720.jpg" srcset="../../img/venues/miks/hall2_3-480.jpg 480w, ../../img/venues/miks/hall2_3-720.jpg 720w" sizes="(min-width: 900px) 30vw, 84vw" width="720" height="540" alt="Интерьер номера Романтика"><figcaption>Интерьер</figcaption></figure>
+          <figure><img src="../../img/venues/miks/hall3_1-720.jpg" srcset="../../img/venues/miks/hall3_1-480.jpg 480w, ../../img/venues/miks/hall3_1-720.jpg 720w" sizes="(min-width: 900px) 30vw, 84vw" width="720" height="540" alt="Интерьер номера Романтика"><figcaption>Интерьер</figcaption></figure>
         </div>
         <div class="bath-b">
           <h3>Номер «Романтика»</h3>
@@ -810,7 +821,7 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
 
 <section class="s paper" id="price" aria-labelledby="h-price">
   <div class="wrap">
-    <div class="sh reveal"><span class="num" aria-hidden="true">04</span><div class="sh-t"><p class="eyebrow">Тарифы</p><h2 id="h-price"><span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:0;--wi:0">Честные</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:1;--wi:1">цены</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:2;--wi:2">без</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:3;--wi:3">скрытых</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:4;--wi:4">доплат</span></span></h2><p class="lead">Все цены зафиксированы. 12 гостей уже включено в стоимость каждого часа.</p></div></div>
+    <div class="sh reveal"><span class="num" aria-hidden="true">04</span><div class="sh-t"><p class="eyebrow">Тарифы</p><h2 id="h-price"><span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:0;--wi:0">Честные</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:1;--wi:1">цены</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:2;--wi:2">без</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:3;--wi:3">скрытых</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:4;--wi:4">доплат</span></span></h2><p class="lead">Все цены зафиксированы. Вместимость зависит от выбранного зала: до 8 или до 12 гостей.</p></div></div>
     <div class="ptable-wrap reveal">
       <table class="ptable">
         <thead>
@@ -849,15 +860,15 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
 <!-- Аутентичный раздел ритуалов и купели -->
 <section class="s paper" id="master" aria-labelledby="h-master">
   <div class="wrap">
-    <div class="sh reveal"><span class="num" aria-hidden="true">05</span><div class="sh-t"><p class="eyebrow">Сервис комплекса</p><h2 id="h-master">Услуги и гостиница</h2><p class="lead">В «Миксе» можно совместить банный отдых с проживанием в гостинице, игрой в бильярд и кальяном.</p></div></div>
+    <div class="sh reveal"><span class="num" aria-hidden="true">05</span><div class="sh-t"><p class="eyebrow">Сервис комплекса</p><h2 id="h-master">Услуги и гостиница</h2><p class="lead">Условия, акции и опции комфортного отдыха.</p></div></div>
     <div class="master reveal" id="ritualsCard">
-      <picture>
-        <source type="image/avif" srcset="../../img/venues/miks/rituals-480.avif 480w, ../../img/venues/miks/rituals-800.avif 800w" sizes="(min-width:1024px) 420px, (min-width:760px) 360px, calc(100vw - 32px)">
-        <img src="../../img/venues/miks/rituals-800.jpg" srcset="../../img/venues/miks/rituals-480.jpg 480w, ../../img/venues/miks/rituals-800.jpg 800w" sizes="(min-width:1024px) 420px, (min-width:760px) 360px, calc(100vw - 32px)" width="800" height="600" alt="Микс — Услуги и гостиница">
-      </picture>
+      <picture><img src="../../img/venues/miks/hall3_1-720.jpg" srcset="../../img/venues/miks/hall3_1-480.jpg 480w, ../../img/venues/miks/hall3_1-720.jpg 720w" sizes="(min-width:1024px) 420px, 100vw" width="720" height="540" alt="Гостинично-банный комплекс Микс — бассейн"></picture>
       <div style="display:grid;gap:16px">
         <div class="exp">
           <div><b>от 800 ₽</b><span>Номера гостиницы</span></div>
+          <div><b>24/7</b><span>Работаем круглосуточно</span></div>
+          <div><b>3 зала</b><span>Русская парная и финские сауны</span></div>
+        </div>
           <div><b>по меню</b><span>Бильярд и кальян</span></div>
           <div><b>по меню</b><span>Чай и напитки</span></div>
         </div>
@@ -888,7 +899,7 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
     <div class="score reveal">
       <div class="big">4.8</div>
       <div class="stars">★★★★★</div>
-      <p>Смотрите проверенные отзывы реальных гостей по ссылкам на карты ниже.</p>
+      <p>Смотрите проверенные отзывы реальных гостей по ссылкам на 2ГИС и Яндекс Картах.</p>
       <div class="route">
         <a class="btn btn-ghost" href="https://2gis.ru/krasnoyarsk" target="_blank" rel="noopener">Отзывы в 2ГИС ↗</a>
         <a class="btn btn-ghost" href="https://yandex.com/maps/62/krasnoyarsk/" target="_blank" rel="noopener">В Яндекс Картах ↗</a>

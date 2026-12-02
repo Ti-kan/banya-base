@@ -617,6 +617,17 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
   .facts dd{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* FINAL VISUAL & CONTRAST FIXES */
+.master{align-items:stretch}
+.master picture{display:block;width:100%;height:100%;border-radius:20px;overflow:hidden;background:#26272b}
+.master img{width:100%;height:100%;display:block;object-fit:cover}
+.sh .lead{color:#444851 !important;opacity:1 !important;transform:none !important}
+.night .sh .lead{color:rgba(255,255,255,0.8) !important;opacity:1 !important;transform:none !important}
+.s.paper .box{background:var(--white)}
+.js .reveal-item{opacity:1 !important;transform:none !important}
+.js .photo-reveal::after{display:none !important}
+.js .photo-reveal img{transform:none !important;filter:none !important}
 </style>
 </head>
 <body>
@@ -890,7 +901,7 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
 <!-- Аутентичный раздел ритуалов и купели -->
 <section class="s paper" id="master" aria-labelledby="h-master">
   <div class="wrap">
-    <div class="sh reveal"><span class="num" aria-hidden="true">05</span><div class="sh-t"><p class="eyebrow">Парная и купель</p><h2 id="h-master">Опции к банным домам</h2><p class="lead">К любому банному дому можно заказать уличную купель и воспользоваться мангалом на территории.</p></div></div>
+    <div class="sh reveal"><span class="num" aria-hidden="true">05</span><div class="sh-t"><p class="eyebrow">Парная и купель</p><h2 id="h-master">Опции к банным домам</h2><p class="lead">Парная, купель и дополнительные опции к отдыху.</p></div></div>
     <div class="master reveal" id="ritualsCard">
       <picture>
         <source type="image/avif" srcset="../../img/venues/bani-v-russkom-stile/rituals-480.avif 480w, ../../img/venues/bani-v-russkom-stile/rituals-800.avif 800w" sizes="(min-width:1024px) 420px, (min-width:760px) 360px, calc(100vw - 32px)">
@@ -928,7 +939,7 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
     <div class="score reveal">
       <div class="big">4.9</div>
       <div class="stars">★★★★★</div>
-      <p>Смотрите проверенные отзывы реальных гостей по ссылкам на карты ниже.</p>
+      <p>Смотрите проверенные отзывы реальных гостей по ссылкам на 2ГИС и Яндекс Картах.</p>
       <div class="route">
         <a class="btn btn-ghost" href="https://2gis.ru/krasnoyarsk/firm/985690699861681" target="_blank" rel="noopener">Отзывы в 2ГИС ↗</a>
         <a class="btn btn-ghost" href="https://yandex.com/maps/62/krasnoyarsk/" target="_blank" rel="noopener">В Яндекс Картах ↗</a>

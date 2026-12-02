@@ -617,6 +617,17 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
   .facts dd{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* FINAL VISUAL & CONTRAST FIXES */
+.master{align-items:stretch}
+.master picture{display:block;width:100%;height:100%;border-radius:20px;overflow:hidden;background:#26272b}
+.master img{width:100%;height:100%;display:block;object-fit:cover}
+.sh .lead{color:#444851 !important;opacity:1 !important;transform:none !important}
+.night .sh .lead{color:rgba(255,255,255,0.8) !important;opacity:1 !important;transform:none !important}
+.s.paper .box{background:var(--white)}
+.js .reveal-item{opacity:1 !important;transform:none !important}
+.js .photo-reveal::after{display:none !important}
+.js .photo-reveal img{transform:none !important;filter:none !important}
 </style>
 </head>
 <body>
@@ -702,7 +713,7 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
 
 <section class="s paper" id="pick" aria-labelledby="h-pick">
   <div class="wrap">
-    <div class="sh reveal"><span class="num" aria-hidden="true">02</span><div class="sh-t"><p class="eyebrow">Подбор за 20 секунд</p><h2 id="h-pick"><span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:0;--wi:0">Что</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:1;--wi:1">вам</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:2;--wi:2">нужно?</span></span></h2><p class="lead">Отметьте — покажем подходящие срубы, сумму за всех и расчёт на человека. Отправите заявку в мессенджер одним касанием.</p></div></div>
+    <div class="sh reveal"><span class="num" aria-hidden="true">02</span><div class="sh-t"><p class="eyebrow">Подбор за 20 секунд</p><h2 id="h-pick"><span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:0;--wi:0">Что</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:1;--wi:1">вам</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:2;--wi:2">нужно?</span></span></h2><p class="lead">Отметьте — покажем подходящие номера, сумму за всех и расчёт на человека. Отправите заявку в мессенджер одним касанием.</p></div></div>
     <form class="card reveal" id="pickForm" onsubmit="return false">
       <div class="q">
         <div class="q-t" id="q-guests">Сколько вас (8 гостей уже в цене)</div>
@@ -840,7 +851,7 @@ dialog.sheet[open]{animation:up .32s var(--ease)}
 <!-- Аутентичный раздел ритуалов и купели -->
 <section class="s paper" id="master" aria-labelledby="h-master">
   <div class="wrap">
-    <div class="sh reveal"><span class="num" aria-hidden="true">05</span><div class="sh-t"><p class="eyebrow">Традиции и ритуалы</p><h2 id="h-master"><span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:0;--wi:0">Банные</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:1;--wi:1">ритуалы,</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:2;--wi:2">веники</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:3;--wi:3">и</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:4;--wi:4">запарки</span></span></h2><p class="lead">Свежие дубовые, берёзовые и пихтовые веники, горячая купель на таёжных травах и самовар с алтайским мёдом.</p></div></div>
+    <div class="sh reveal"><span class="num" aria-hidden="true">05</span><div class="sh-t"><p class="eyebrow">Традиции и ритуалы</p><h2 id="h-master"><span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:0;--wi:0">Банные</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:1;--wi:1">ритуалы,</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:2;--wi:2">веники</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:3;--wi:3">и</span></span> <span class="word-wrap w-mask"><span class="word-inner w-in" style="--w-idx:4;--wi:4">запарки</span></span></h2><p class="lead">Парная, купель и дополнительные опции к отдыху.</p></div></div>
     <div class="master reveal" id="ritualsCard">
       <picture>
         <source type="image/avif" srcset="../../img/venues/sibirskie-termy/rituals-480.avif 480w, ../../img/venues/sibirskie-termy/rituals-800.avif 800w" sizes="(min-width:1024px) 420px, (min-width:760px) 360px, calc(100vw - 32px)">

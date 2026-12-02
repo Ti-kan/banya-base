@@ -1127,7 +1127,7 @@ function demoSlots(now){
   if(todayFirst)TYPED.push("Свободно сегодня с "+todayFirst);
   $$("[data-slot]").forEach(function(el){el.addEventListener("click",function(){
     var v=el.getAttribute("data-slot").split("|"),b=BATHS[v[0]];
-    openSheet([["Баня",b.name],["Когда",v[1]+", "+v[2]],["Сумма",rub(+v[3])]],compose(["Окно: "+v[1]+", "+v[2],"Баня: "+b.name,"Сумма по сайту: "+rub(+v[3])]),b.cap,+v[3],3);
+    openSheet([["Зал / номер",b.name],["Когда",v[1]+", "+v[2]],["Сумма",rub(+v[3])]],compose(["Окно: "+v[1]+", "+v[2],"Зал / номер: "+b.name,"Сумма по сайту: "+rub(+v[3])]),b.cap,+v[3],3);
     goal("slot");
   })});
 })();
@@ -1175,11 +1175,11 @@ function render(){
   $$("[data-pick]",form).forEach(function(btn){btn.addEventListener("click",function(){
     var k=btn.getAttribute("data-pick"),b=BATHS[k],o2=state(),p=price(k,{we:o2.we,hours:o2.hours,guests:o2.guests,extras:o2.extras});
     var ex="";
-    var rows=[["Баня",b.name],["Когда",WHEN[o2.when]],["Гостей",String(o2.guests)]];
+    var rows=[["Зал / номер",b.name],["Когда",WHEN[o2.when]],["Гостей",String(o2.guests)]];
     if(!b.night)rows.push(["Часов",String(p.hours).replace(".",",")]);
     if(ex)rows.push(["Ещё",ex]);
     rows.push(["Сумма",rub(p.sum)]);
-    var lines=["Баня: "+b.name,"Когда: "+WHEN[o2.when]+" (подскажите свободное время)","Гостей: "+o2.guests];
+    var lines=["Зал / номер: "+b.name,"Когда: "+WHEN[o2.when]+" (подскажите свободное время)","Гостей: "+o2.guests];
     if(!b.night)lines.push("Часов: "+String(p.hours).replace(".",","));
     if(ex)lines.push("Ещё: "+ex);
     lines.push("Сумма по сайту: "+rub(p.sum));
@@ -1205,9 +1205,9 @@ render();
 /* Кнопки выбора бани и ритуалов */
 $$("[data-book]").forEach(function(btn){btn.addEventListener("click",function(){
   var k=btn.getAttribute("data-book"),rows,lines;
-  if(k==="any"){rows=[["Баня","подскажите, что свободно"],["Гостей","—"]];lines=["Подскажите, что свободно на ближайшие дни."];openSheet(rows,compose(lines),0,0,0)}
+  if(k==="any"){rows=[["Зал / номер","подскажите, что свободно"],["Гостей","—"]];lines=["Подскажите, что свободно на ближайшие дни."];openSheet(rows,compose(lines),0,0,0)}
   else if(k==="master"){rows=[["Услуга","бронирование номера в «Авроре»"],["Акции","5-й час в подарок Пн–Чт, именинникам −15%"]];lines=["Хочу забронировать номер в сауне «Аврора».","Подскажите свободное время."];openSheet(rows,compose(lines),4,0,1)}
-  else{var b=BATHS[k];rows=[["Баня",b.name],["Цена",b.night?rub(b.wd)+"–"+rub(b.we)+" за пакет 5 часов":rub(b.wd)+"–"+rub(b.we)+" в час ("+(b.capText||("до "+b.cap+" гостей"))+")"]];lines=["Баня: "+b.name,"Подскажите свободное время."];openSheet(rows,compose(lines),b.cap,b.wd,b.min||3)}
+  else{var b=BATHS[k];rows=[["Зал / номер",b.name],["Цена",b.night?rub(b.wd)+"–"+rub(b.we)+" за пакет 5 часов":rub(b.wd)+"–"+rub(b.we)+" в час ("+(b.capText||("до "+b.cap+" гостей"))+")"]];lines=["Зал / номер: "+b.name,"Подскажите свободное время."];openSheet(rows,compose(lines),b.cap,b.wd,b.min||3)}
 })});
 
 /* Фото бань: миниатюры по клику */
